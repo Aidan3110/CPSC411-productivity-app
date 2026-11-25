@@ -10,21 +10,18 @@
 import SwiftUI
 
 struct GreetingView: View {
-    @State private var showHome = false
+    @AppStorage("hasSeenGreeting") private var hasSeenGreeting = false
     
     var body: some View {
         NavigationStack{
             VStack(spacing:20) {
-                Text("Good morning!")
+                Text("Welcome!")
                     .font(.largeTitle.bold())
                 
-                Button("Let's see what's on the agenda today") {
-                    showHome=true
+                Button("Let's get started") {
+                    hasSeenGreeting=true
                 }
                 .buttonStyle(.borderedProminent)
-            }
-            .navigationDestination(isPresented: $showHome) {
-                HomeView()
             }
         }
     }

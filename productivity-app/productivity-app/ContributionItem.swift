@@ -17,6 +17,13 @@ enum ItemCategory: String, Codable, CaseIterable, Identifiable {
 }
 
 extension ItemCategory {
+    var symbolName: String {
+        switch self {
+        case .school: "book"
+        case .personal: "person"
+        case .work: "briefcase"
+        }
+    }
     var color: Color {
         switch self {
         case .school: .orange

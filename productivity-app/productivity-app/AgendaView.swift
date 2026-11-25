@@ -6,41 +6,83 @@
 //
 
 import SwiftUI
-
-struct Task: Identifiable {
-    let id = UUID()
-    let description: String
-}
+import SwiftData
 
 struct AgendaView: View {
-    let tasks = [
-        Task(description: "Homework"),
-        Task(description: "Basketball practice"),
-        Task(description: "Video games")
-    ]
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \ContributionItem.createdAt, order: .reverse) private var items: [ContributionItem]
+    @State private var showingAddSheet = false
+    
+    private var openItems: [ContributionItem] {
+        items.filter{ !$0.isCompleted }
+    }
     
     var body: some View {
-        NavigationStack {
+        NavigationStack{
             List {
-                ForEach(tasks) { task in
-                    HStack {
-                        Image(systemName: "star.fill")
+                ForEach(openItems){item in
+                    HStack{
+                        Image(systemName: item.category.symbolName)
                             .foregroundStyle(.white)
                             .frame(width: 36, height: 36)
-                            .background(.blue)
+                            .background(item.category.color)
                             .clipShape(Circle())
                         
-                        VStack(alignment: .leading) {
-                            Text(task.description)
+                        VStack(alignment: .leading){
+                            Text(item.title)
+                            
+                            Text(item.category.rawValue)
+                                .font(.caption)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 2)
+                                .background(item.category.color.opacity(0.2))
+                                .clipShape(Circle())
                         }
+                        
+                        Spacer()
+                        
+                        Button{
+                            withAnimation{
+                                item.isCompleted = true
+                            }
+                        } label: {
+                            Image(systemName: "circle")
+                                .font(.title2)
+                        }
+                        buttonStyle(.plain)
                     }
                 }
+                .onDelete(perform: deleteItems)
             }
+            .navigationTitle("Agenda")
+            .toolbar {
+                Button {
+                    showingAddSheet = true
+                } label: {
+                    Image(systemName: "plus")
+                }
+            }
+            .overlay{
+                if openItems.isEmpty {
+                    ContentUnavailableView (
+                        "All caught up",
+                        systemImage: "checkmark.circle",
+                        description: Text("Tap + to add something")
+                    )
+                }
+            }
+        }
+    }
+    
+    func deleteItems(at offsets: IndexSet) {
+        for index in offsets {
+            modelContext.delete(openItems[index])
         }
     }
 }
 
 #Preview {
     AgendaView()
+        .modelContainer(for: ContributionItem.self, inMemory: true)
 }
 
