@@ -1,5 +1,3 @@
-// xcode: set sdk=iOS
-
 //
 //  HomeView.swift
 //  productivity-app

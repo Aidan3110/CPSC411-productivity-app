@@ -14,14 +14,14 @@ struct AgendaView: View {
     @State private var showingAddSheet = false
     
     private var openItems: [ContributionItem] {
-        items.filter{ !$0.isCompleted }
+        items.filter { !$0.isCompleted }
     }
     
     var body: some View {
-        NavigationStack{
+        NavigationStack {
             List {
-                ForEach(openItems){item in
-                    HStack{
+                ForEach(openItems) { item in
+                    HStack {
                         Image(systemName: item.category.symbolName)
                             .foregroundStyle(.white)
                             .frame(width: 36, height: 36)
@@ -36,20 +36,20 @@ struct AgendaView: View {
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 2)
                                 .background(item.category.color.opacity(0.2))
-                                .clipShape(Circle())
+                                .clipShape(Capsule())
                         }
                         
                         Spacer()
                         
-                        Button{
-                            withAnimation{
+                        Button {
+                            withAnimation {
                                 item.isCompleted = true
                             }
                         } label: {
                             Image(systemName: "circle")
                                 .font(.title2)
                         }
-                        buttonStyle(.plain)
+                        .buttonStyle(.plain)
                     }
                 }
                 .onDelete(perform: deleteItems)
@@ -62,12 +62,15 @@ struct AgendaView: View {
                     Image(systemName: "plus")
                 }
             }
-            .overlay{
+            .sheet(isPresented: $showingAddSheet) {
+                AddContributionView()
+            }
+            .overlay {
                 if openItems.isEmpty {
                     ContentUnavailableView (
                         "All caught up",
                         systemImage: "checkmark.circle",
-                        description: Text("Tap + to add something")
+                        description: Text("Tap + to add something.")
                     )
                 }
             }
@@ -85,4 +88,3 @@ struct AgendaView: View {
     AgendaView()
         .modelContainer(for: ContributionItem.self, inMemory: true)
 }
-
