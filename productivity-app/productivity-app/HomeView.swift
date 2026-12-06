@@ -14,7 +14,7 @@ struct HomeView: View {
                 .tabItem {
                     Label("Agenda", systemImage: "list.bullet")
                 }
-            Text("History tab")
+            HistoryView()
                 .tabItem{
                     Label("History", systemImage: "clock")
                 }
