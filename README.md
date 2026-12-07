@@ -14,5 +14,4 @@ enum Secret {
 }
 
 # Note
-Secret.swift is git-ignored 
-Without an API key, you can still add events/task manually
+Secret.swift is git-ignored. Without an API key, you can still add events/task manually
